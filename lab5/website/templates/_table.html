@@ -1,0 +1,8 @@
+{% macro show(cols, rows) %}
+{% if rows %}
+<div class="scroll"><table>
+  <thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in rows %}<tr>{% for v in r %}<td>{{ '' if v is none else v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="empty">No rows match.</p>{% endif %}
+{% endmacro %}

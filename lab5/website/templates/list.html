@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ ent|capitalize }}</h1>
+<p><a class="btn" href="{{ url_for('edit_row', ent=ent) }}">Add {{ e.one }}</a></p>
+{% if rows %}
+<div class="scroll"><table>
+  <thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}<th></th></tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    {% for v in r %}<td>{{ '' if v is none else v }}</td>{% endfor %}
+    <td class="actions">
+      <a href="{{ url_for('edit_row', ent=ent, rid=r[0]) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_row', ent=ent, rid=r[0]) }}"
+            onsubmit="return confirm('Remove this {{ e.one }}? Rows that depend on it may be removed too.')">
+        <button class="danger">Remove</button></form>
+    </td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="empty">No {{ ent }} yet. Add the first one.</p>{% endif %}
+{% endblock %}

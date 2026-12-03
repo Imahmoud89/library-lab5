@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title or "Library" }} - Library</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('index') }}">Library</a>
+  <nav>
+    <a href="{{ url_for('list_rows', ent='books') }}">Books</a>
+    <a href="{{ url_for('list_rows', ent='authors') }}">Authors</a>
+    <a href="{{ url_for('search') }}">Search</a>
+    <a href="{{ url_for('catalogue') }}">Catalogue</a>
+    <a href="{{ url_for('index') }}">All pages</a>
+  </nav>
+</header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <p class="flash {{ cat }}">{{ msg }}</p>
+  {% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

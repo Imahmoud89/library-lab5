@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ 'Edit' if rid else 'Add' }} {{ e.one }}</h1>
+{% for m in errors %}<p class="flash error">{{ m }}</p>{% endfor %}
+<form method="post" class="stack">
+  {% for name, label, typ, sel, req in e.f %}
+  <label>{{ label }}
+    {% if typ == 'select' %}
+      <select name="{{ name }}" {{ 'required' if req }}>
+        <option value="">Choose...</option>
+        {% for id, text in options[name] %}<option value="{{ id }}" {{ 'selected' if vals.get(name)|string == id|string }}>{{ text }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <input name="{{ name }}" type="{{ typ }}" {{ 'step=0.01' if name == 'price' }} value="{{ vals.get(name) if vals.get(name) is not none else '' }}" {{ 'required' if req }}>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <p><button>Save {{ e.one }}</button> <a href="{{ url_for('list_rows', ent=ent) }}">Cancel</a></p>
+</form>
+{% endblock %}
